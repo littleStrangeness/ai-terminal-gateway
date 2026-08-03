@@ -1,28 +1,16 @@
 import { ref, onUnmounted, type Ref } from 'vue';
-import type { Terminal } from '@xterm/xterm';
-import type { FitAddon } from '@xterm/addon-fit';
-
-// NOTE: xterm + addon-fit are loaded as pre-built UMD globals from CDN (see
-// index.html). We intentionally do NOT `import` them as ESM here, because
-// Vite/esbuild re-bundling + minifying @xterm/xterm breaks its enum IIFE
-// (runtime error "i is not defined" in requestMode when rendering TUIs like
-// opencode). Loading the official pre-built bundle avoids the minifier bug.
-const TerminalCtor = (window as unknown as {
-  Terminal: new (options?: Record<string, unknown>) => Terminal;
-}).Terminal;
-const FitAddonCtor = (window as unknown as {
-  FitAddon: { FitAddon: new () => FitAddon };
-}).FitAddon.FitAddon;
+import { Terminal } from '@xterm/xterm';
+import { FitAddon } from '@xterm/addon-fit';
 
 /** xterm.js + WebSocket lifecycle composable. */
 export function useXterm(containerRef: Ref<HTMLElement | null>) {
-  const term = new TerminalCtor({
+  const term = new Terminal({
     cursorBlink: true,
     fontFamily: 'ui-monospace, "SF Mono", Menlo, Consolas, monospace',
     fontSize: 13,
     theme: { background: '#000000' },
   });
-  const fitAddon = new FitAddonCtor();
+  const fitAddon = new FitAddon();
   term.loadAddon(fitAddon);
 
   const ready = ref(false);
