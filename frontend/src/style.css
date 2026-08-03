@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0f1115;
+  --color-panel: #161a22;
+  --color-panel-2: #1c2230;
+  --color-border: #2a3142;
+  --color-text-main: #e6e9ef;
+  --color-text-muted: #8b93a7;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  @apply bg-bg text-text-main font-sans antialiased;
+}
+
+/* xterm scrollbars blend with the dark theme */
+.xterm-viewport::-webkit-scrollbar {
+  width: 8px;
+}
+.xterm-viewport::-webkit-scrollbar-thumb {
+  background: #2a3142;
+  border-radius: 4px;
+}
+.xterm-viewport::-webkit-scrollbar-track {
+  background: transparent;
+}
